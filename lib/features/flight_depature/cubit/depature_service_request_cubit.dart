@@ -11,7 +11,7 @@ class DepatureServiceRequestCubit extends Cubit<DepatureServiceRequestState> {
   static DepatureServiceRequestCubit get(context) => BlocProvider.of(context);
 
   // الدالة التي تستقبل الأوبجكت بالكامل
-  Future<void> saveDepartureData(Map<String, dynamic> requestData) async {
+  Future<void> saveDepartureService(Map<String, dynamic> requestData) async {
     emit(DepatureServiceRequestLoading()); // حالة بدء التحميل
     
     try {
@@ -21,8 +21,8 @@ class DepatureServiceRequestCubit extends Cubit<DepatureServiceRequestState> {
           authenticated: false, // لا يحتاج توكن لتسجيل الدخول
         );
 
-      print("📥 Status Code: ${response.statusCode}");
-      print("📥 Response Body: ${response.body}");
+      // print("📥 Status Code: ${response.statusCode}");
+      // print("📥 Response Body: ${response.body}");
 
       final Map<String, dynamic> responseData = jsonDecode(response.body);
       
@@ -41,9 +41,8 @@ class DepatureServiceRequestCubit extends Cubit<DepatureServiceRequestState> {
     }
   }
 
-  
   // الدالة التي تستقبل الأوبجكت بالكامل
-  Future<void> saveCompleteDepartureData(Map<String, dynamic> requestData) async {
+  Future<void> saveDepartureFlight(Map<String, dynamic> requestData) async {
     emit(DepatureServiceRequestLoading()); // حالة بدء التحميل
     
     try {
@@ -53,8 +52,8 @@ class DepatureServiceRequestCubit extends Cubit<DepatureServiceRequestState> {
           authenticated: false, // لا يحتاج توكن لتسجيل الدخول
         );
 
-      print("📥 Status Code: ${response.statusCode}");
-      print("📥 Response Body: ${response.body}");
+      // print("📥 Status Code: ${response.statusCode}");
+      // print("📥 Response Body: ${response.body}");
 
       final Map<String, dynamic> responseData = jsonDecode(response.body);
       

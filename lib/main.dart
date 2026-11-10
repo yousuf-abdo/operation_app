@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:operation_app/features/home/view/home.dart';
 import 'package:operation_app/features/login/view/login.dart';
 import 'package:operation_app/features/flight_depature/view/flight_depature.dart';
+import 'package:operation_app/features/flight_landing/view/flight_landing.dart';
 
 void main() {
   runApp(const MyApp());
@@ -41,6 +42,11 @@ class MyApp extends StatelessWidget {
           final airlineId = ModalRoute.of(context)!.settings.arguments as int;
 
           return FlightDepature(airlineId: airlineId);
+        },
+        FlightLanding.routeName: (context) {
+          final airlineId = ModalRoute.of(context)!.settings.arguments as int;
+
+          return FlightLanding(airlineId: airlineId);
         },
       },
     );

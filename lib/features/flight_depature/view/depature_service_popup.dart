@@ -85,7 +85,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: paxCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outline,
-                    decoration: getDefaultDecoration('Pax Count'),
+                    // decoration: getDefaultDecoration('Pax Count'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -93,7 +93,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: internationalPaxCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outline,
-                    decoration: getDefaultDecoration('International Pax Count'),
+                    // decoration: getDefaultDecoration('International Pax Count'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -101,7 +101,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: freightLoadController,
                     keyboardType: TextInputType.number,
                     icon: Icons.airport_shuttle_outlined,
-                    decoration: getDefaultDecoration('Freight Load (Exp)/TN'),
+                    // decoration: getDefaultDecoration('Freight Load (Exp)/TN'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -109,7 +109,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: normalMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.email_outlined,
-                    decoration: getDefaultDecoration('Normal Mail (Exp)/KG'),
+                    // decoration: getDefaultDecoration('Normal Mail (Exp)/KG'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -117,7 +117,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: rapidMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.email_outlined,
-                    decoration: getDefaultDecoration('Rapid Mail (Exp)/KG'),
+                    // decoration: getDefaultDecoration('Rapid Mail (Exp)/KG'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -125,7 +125,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: ambulanceCarCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.medical_services_outlined,
-                    decoration: getDefaultDecoration('Ambulance Car Count'),
+                    // decoration: getDefaultDecoration('Ambulance Car Count'),
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -133,7 +133,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: fireFightingCarCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.fire_truck_outlined,
-                    decoration: getDefaultDecoration('Fire Fighting Car Count'),
+                    // decoration: getDefaultDecoration('Fire Fighting Car Count'),
                   ),
                   const SizedBox(height: 8),
                   
@@ -171,18 +171,18 @@ class _DeparturePopupState extends State<DeparturePopup> {
               onPressed: () async {
                 var requestBody = {
                   "towerDataId": widget.towerDataId, // تأكد من تمرير towerDataId بشكل صحيح
-                  "paxCount": int.tryParse(paxCountController.text) ?? 0,
-                  "internationalPaxCount": int.tryParse(internationalPaxCountController.text) ?? 0,
-                  "freightLoad": double.tryParse(freightLoadController.text) ?? 0.0,
-                  "normalMail": double.tryParse(normalMailController.text) ?? 0.0,
-                  "rapidMail": double.tryParse(rapidMailController.text) ?? 0.0,
+                  "pax": int.tryParse(paxCountController.text) ?? 0,
+                  "paxInter": int.tryParse(internationalPaxCountController.text) ?? 0,
+                  "freightLoadingExp": double.tryParse(freightLoadController.text) ?? 0.0,
+                  "normalMailLoadingExp": double.tryParse(normalMailController.text) ?? 0.0,
+                  "rapidMailLoadingExp": double.tryParse(rapidMailController.text) ?? 0.0,
                   "ambulanceCarCount": int.tryParse(ambulanceCarCountController.text) ?? 0,
                   "fireFightingCarCount": int.tryParse(fireFightingCarCountController.text) ?? 0,
-                  "hasPushback": hasPushback,
+                  "hasPushPack": hasPushback,
                 };
                 
                 // 2. قمنا بإضافة استدعاء دالة الحفظ هنا 👇
-                context.read<DepatureServiceRequestCubit>().saveDepartureData(requestBody);
+                context.read<DepatureServiceRequestCubit>().saveDepartureService(requestBody);
                 // Navigator.pop(context);
                 // يمكنك إضافة أي منطق إضافي بعد الحفظ إذا لزم الأمر
               },
@@ -199,29 +199,29 @@ class _DeparturePopupState extends State<DeparturePopup> {
     ); // تم إضافة الفاصلة المنقوطة هنا بشكل صحيح
   }
 
-  InputDecoration getDefaultDecoration(String label) {
-  return InputDecoration(
-    labelText: label,
-    prefixIcon: const Icon(Icons.email_outlined, color: Colors.grey),
-    filled: true,
-    fillColor: Colors.white,
-    // المؤشر خارج الحقل
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(
-        color: Colors.grey, // لون الإطار عندما لا يكون الحقل نشطاً
-        width: 1.5,
-      ),
-    ),
-    // المؤشر داخل الحقل
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(
-        color: Colors.blue, // لون الإطار عندما يكون الحقل نشطاً
-        width: 2.0,
-      ),
-    ),
-  );
-}
+//   InputDecoration getDefaultDecoration(String label) {
+//   return InputDecoration(
+//     labelText: label,
+//     prefixIcon: const Icon(Icons.email_outlined, color: Colors.grey),
+//     filled: true,
+//     fillColor: Colors.white,
+//     // المؤشر خارج الحقل
+//     enabledBorder: OutlineInputBorder(
+//       borderRadius: BorderRadius.circular(12),
+//       borderSide: const BorderSide(
+//         color: Colors.grey, // لون الإطار عندما لا يكون الحقل نشطاً
+//         width: 1.5,
+//       ),
+//     ),
+//     // المؤشر داخل الحقل
+//     focusedBorder: OutlineInputBorder(
+//       borderRadius: BorderRadius.circular(12),
+//       borderSide: const BorderSide(
+//         color: Colors.blue, // لون الإطار عندما يكون الحقل نشطاً
+//         width: 2.0,
+//       ),
+//     ),
+//   );
+// }
 }
 

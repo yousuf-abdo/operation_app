@@ -13,7 +13,7 @@ class CustomTextField extends StatefulWidget {
   final String? Function(String?)? validator;
   
   // إضافة معامل الـ decoration الجديد
-  final InputDecoration? decoration;
+  // final InputDecoration? decoration;
 
   const CustomTextField({
     super.key,
@@ -26,7 +26,7 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.icon,
     this.validator,
-    this.decoration, // تعريفه هنا
+    // this.decoration, // تعريفه هنا
   });
 
   @override
@@ -120,7 +120,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             fontWeight: FontWeight.w500,
           ),
       // هنا نستخدم التنسيق الممرر من الخارج وإلا نستخدم الافتراضي
-      decoration: widget.decoration ?? defaultDecoration,
+      decoration: defaultDecoration,
     );
   }
 }

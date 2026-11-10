@@ -150,7 +150,7 @@ class _DepartureCompletePopupState extends State<DepartureCompletePopup> {
                 };
                 
                 // 2. قمنا بإضافة استدعاء دالة الحفظ هنا 👇
-                context.read<DepatureServiceRequestCubit>().saveCompleteDepartureData(requestBody);
+                context.read<DepatureServiceRequestCubit>().saveDepartureFlight(requestBody);
                 // Navigator.pop(context);
                 // يمكنك إضافة أي منطق إضافي بعد الحفظ إذا لزم الأمر
               },

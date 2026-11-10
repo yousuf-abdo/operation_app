@@ -4,6 +4,7 @@ import 'package:operation_app/core/colors/app_colors.dart';
 import 'package:operation_app/features/home/cubit/home_cubit.dart';
 import 'package:operation_app/features/home/view/home_content.dart';
 import 'package:operation_app/features/flight_depature/view/flight_depature.dart';
+import 'package:operation_app/features/flight_landing/view/flight_landing.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = 'home';
@@ -12,7 +13,8 @@ class HomeScreen extends StatelessWidget {
 
   final List<Widget> _pages = const [
     HomeContent(), // 0: الرئيسية
-    FlightDepature(airlineId: 107), // 1: المغادره
+    FlightDepature(airlineId: 52), // 1: المغادره
+    FlightLanding(airlineId: 52), // 2: الوصول
   ];
 
   @override
