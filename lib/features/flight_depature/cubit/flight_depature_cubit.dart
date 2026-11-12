@@ -19,9 +19,6 @@ class FlightDepatureCubit extends Cubit<FlightDepatureState> {
         authenticated: true,
       );
 
-      // print("📥 Status Code: ${response.statusCode}");
-      // print("📥 Response Body: ${response.body}");
-
       if (response.statusCode == 200) {
         // تحويل JSON إلى Map
         final Map<String, dynamic> responseData = jsonDecode(response.body);

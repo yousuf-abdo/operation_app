@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:operation_app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:operation_app/core/functaions/api_client.dart';
+import 'package:operation_app/core/functaions/validators.dart';
 import 'package:operation_app/core/widgets/custom_text_field.dart';
 import 'package:operation_app/features/flight_depature/cubit/depature_service_request_cubit.dart';
 import 'package:operation_app/features/flight_depature/model/depature_service_request_model.dart';
@@ -85,7 +86,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: paxCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outline,
-                    // decoration: getDefaultDecoration('Pax Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -93,7 +94,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: internationalPaxCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outline,
-                    // decoration: getDefaultDecoration('International Pax Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -101,7 +102,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: freightLoadController,
                     keyboardType: TextInputType.number,
                     icon: Icons.airport_shuttle_outlined,
-                    // decoration: getDefaultDecoration('Freight Load (Exp)/TN'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -109,7 +110,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: normalMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.email_outlined,
-                    // decoration: getDefaultDecoration('Normal Mail (Exp)/KG'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -117,7 +118,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: rapidMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.email_outlined,
-                    // decoration: getDefaultDecoration('Rapid Mail (Exp)/KG'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -125,7 +126,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: ambulanceCarCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.medical_services_outlined,
-                    // decoration: getDefaultDecoration('Ambulance Car Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -133,7 +134,7 @@ class _DeparturePopupState extends State<DeparturePopup> {
                     controller: fireFightingCarCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.fire_truck_outlined,
-                    // decoration: getDefaultDecoration('Fire Fighting Car Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 8),
                   
@@ -198,30 +199,6 @@ class _DeparturePopupState extends State<DeparturePopup> {
       },
     ); // تم إضافة الفاصلة المنقوطة هنا بشكل صحيح
   }
-
-//   InputDecoration getDefaultDecoration(String label) {
-//   return InputDecoration(
-//     labelText: label,
-//     prefixIcon: const Icon(Icons.email_outlined, color: Colors.grey),
-//     filled: true,
-//     fillColor: Colors.white,
-//     // المؤشر خارج الحقل
-//     enabledBorder: OutlineInputBorder(
-//       borderRadius: BorderRadius.circular(12),
-//       borderSide: const BorderSide(
-//         color: Colors.grey, // لون الإطار عندما لا يكون الحقل نشطاً
-//         width: 1.5,
-//       ),
-//     ),
-//     // المؤشر داخل الحقل
-//     focusedBorder: OutlineInputBorder(
-//       borderRadius: BorderRadius.circular(12),
-//       borderSide: const BorderSide(
-//         color: Colors.blue, // لون الإطار عندما يكون الحقل نشطاً
-//         width: 2.0,
-//       ),
-//     ),
-//   );
-// }
+  
 }
 

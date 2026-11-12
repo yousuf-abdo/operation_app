@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:operation_app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:operation_app/core/functaions/api_client.dart';
+import 'package:operation_app/core/functaions/validators.dart';
 import 'package:operation_app/core/widgets/custom_text_field.dart';
 import 'package:operation_app/features/flight_landing/cubit/landing_service_request_cubit.dart';
 import 'package:operation_app/features/flight_landing/cubit/landing_service_request_state.dart';
@@ -78,7 +79,7 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
                     controller: disembCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outline,
-                    // decoration: getDefaultDecoration('Disemb Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -86,7 +87,7 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
                     controller: disEmbInftCountController,
                     keyboardType: TextInputType.number,
                     icon: Icons.people_outlined,
-                    // decoration: getDefaultDecoration('DisEmb Inft Count'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -94,7 +95,7 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
                     controller: freightLoadController,
                     keyboardType: TextInputType.number,
                     icon: Icons.airport_shuttle_outlined,
-                    // decoration: getDefaultDecoration('Freight Load (Imp)/TN'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -102,7 +103,7 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
                     controller: normalMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.email_outlined,
-                    // decoration: getDefaultDecoration('Normal Mail (Imp)/KG'),
+                    validator: validateNonNegativeNumber,
                   ),
                   const SizedBox(height: 12),
                   CustomTextField(
@@ -110,7 +111,7 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
                     controller: rapidMailController,
                     keyboardType: TextInputType.number,
                     icon: Icons.mail_outlined,
-                    // decoration: getDefaultDecoration('Rapid Mail (Imp)/KG'),
+                    validator: validateNonNegativeNumber,
                   ),
                 ],
               ),
@@ -152,30 +153,5 @@ class _LandingServicePopupState extends State<LandingServicePopup> {
       },
     ); // تم إضافة الفاصلة المنقوطة هنا بشكل صحيح
   }
-
-  // InputDecoration getDefaultDecoration(String label) {
-  // return InputDecoration(
-  //   labelText: label,
-  //   prefixIcon: const Icon(Icons.email_outlined, color: Colors.grey),
-  //   filled: true,
-  //   fillColor: Colors.white,
-  //   // المؤشر خارج الحقل
-  //   enabledBorder: OutlineInputBorder(
-  //     borderRadius: BorderRadius.circular(12),
-  //     borderSide: const BorderSide(
-  //       color: Colors.grey, // لون الإطار عندما لا يكون الحقل نشطاً
-  //       width: 1.5,
-  //     ),
-  //   ),
-  //   // المؤشر داخل الحقل
-  //   focusedBorder: OutlineInputBorder(
-  //     borderRadius: BorderRadius.circular(12),
-  //     borderSide: const BorderSide(
-  //       color: Colors.blue, // لون الإطار عندما يكون الحقل نشطاً
-  //       width: 2.0,
-  //     ),
-  //   ),
-  // );
-// }
 }
 

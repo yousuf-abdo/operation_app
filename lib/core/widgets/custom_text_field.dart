@@ -112,6 +112,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       obscureText: _obscure,
       keyboardType: widget.keyboardType,
       validator: widget.validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       cursorColor: widget.cursorColor ?? AppColors.secondaryColor,
       style: widget.textStyle ??
           const TextStyle(
