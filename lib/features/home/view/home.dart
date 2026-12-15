@@ -5,6 +5,7 @@ import 'package:operation_app/features/home/cubit/home_cubit.dart';
 import 'package:operation_app/features/home/view/home_content.dart';
 import 'package:operation_app/features/flight_depature/view/flight_depature.dart';
 import 'package:operation_app/features/flight_landing/view/flight_landing.dart';
+import 'package:operation_app/features/services_request/view/service_request.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = 'home';
@@ -15,6 +16,7 @@ class HomeScreen extends StatelessWidget {
     HomeContent(), // 0: الرئيسية
     FlightDepature(airlineId: 52), // 1: المغادره
     FlightLanding(airlineId: 52), // 2: الوصول
+    // ServiceTypes(towerDataId: 15979)
   ];
 
   @override

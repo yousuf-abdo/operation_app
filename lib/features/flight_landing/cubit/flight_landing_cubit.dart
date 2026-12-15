@@ -30,18 +30,12 @@ class FlightLandingCubit extends Cubit<FlightLandingState> {
             .map((json) => FlightLandingResponseModel.fromJson(json))
             .toList();
 
-        emit(
-          FlightLandingLoadingSuccess(response: flights,),
-        );
+        emit(FlightLandingLoadingSuccess(response: flights,),);
       } else {
-        emit(
-          FlightLandingLoadingFailure(errorMessage: 'حدث خطأ أثناء جلب الرحلات',),
-        );
+        emit(FlightLandingLoadingFailure(errorMessage: 'حدث خطأ أثناء جلب الرحلات',),);
       }
     } catch (e) {
-      emit(
-        FlightLandingLoadingFailure(errorMessage: e.toString(),),
-      );
+      emit(FlightLandingLoadingFailure(errorMessage: e.toString(),),);
     }
   }
 

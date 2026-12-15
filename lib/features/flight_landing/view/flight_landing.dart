@@ -10,6 +10,7 @@ import 'package:operation_app/features/flight_landing/cubit/flight_landing_state
 import 'package:operation_app/features/flight_landing/model/flight_landing_response_model.dart';
 import 'package:operation_app/features/flight_landing/view/landing_complete_popup.dart';
 import 'package:operation_app/features/flight_landing/view/landing_service_popup.dart';
+import 'package:operation_app/features/services_request/view/service_request.dart';
 
 class FlightLanding extends StatelessWidget {
   static const String routeName = '/flightLanding';
@@ -125,17 +126,29 @@ class FlightLanding extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 // Flight icon
-                                Container(
-                                  width: 46,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.textPrimary.withOpacity(0.09),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Icon(
-                                    Icons.flight_land_rounded,
-                                    size: 24,
-                                    color: AppColors.primaryColor, // تأكد من استدعاء AppColors
+                                InkWell(
+                                  borderRadius: BorderRadius.circular(12),
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        settings: RouteSettings(arguments: flight),   // الأوبجكت الكامل (غيّره لاسم المتغير عندك)
+                                        builder: (_) => const ServiceTypes(),
+                                      ),
+                                    );
+                                  },
+                                  child: Container(
+                                    width: 46,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.textPrimary.withOpacity(0.09),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(
+                                      Icons.flight_land_rounded,
+                                      size: 24,
+                                      color: AppColors.primaryColor,
+                                    ),
                                   ),
                                 ),
 
