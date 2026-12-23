@@ -41,6 +41,9 @@ class _ServiceTypesView extends StatelessWidget {
               behavior: SnackBarBehavior.floating,
             ),
           );
+
+          // reload page to get latest data
+          context.read<ServiceRequestCubit>().loadingServiceRequest(towerData.id!);
         }
 
         if (state is PostOrPutServiceRequestFailure) {
@@ -56,6 +59,10 @@ class _ServiceTypesView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(title: const Text('أنواع الخدمات')),
         body: BlocBuilder<ServiceRequestCubit, ServiceRequestState>(
+          buildWhen: (previous, currentState) =>
+            currentState is ServiceRequestLoading ||
+            currentState is ServiceRequestLoadingSuccess ||
+            currentState is ServiceRequestLoadingFailure,
           builder: (context, state) {
               if (state is ServiceRequestLoading) {
                 return const Center(child: CircularProgressIndicator());
@@ -134,7 +141,8 @@ class _ServiceTypesView extends StatelessWidget {
                                   print("Quantity from Card: $qty");
                                   print("Data Object To Post: ${obj.toJson()}");
 
-                                  if (respObj.id != null && respObj.id! <= 0) {
+                                  // if (respObj.id != null && respObj.id! <= 0) {
+                                  if ((respObj.id ?? 0) <= 0) {
                                     context.read<ServiceRequestCubit>().postServiceRequest(obj);
                                   } else {
                                     context.read<ServiceRequestCubit>().putServiceRequest(obj);

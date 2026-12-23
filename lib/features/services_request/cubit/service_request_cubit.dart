@@ -37,16 +37,6 @@ class ServiceRequestCubit extends Cubit<ServiceRequestState> {
 
           final id = item.serviceType?.id;
 
-          if (id != null) {
-            if (id == 1) {
-              item.serviceType?.typeOfCount = 1; // singular
-            } else if (id.isOdd) {
-              item.serviceType?.typeOfCount = 2; // countable
-            } else {
-              item.serviceType?.typeOfCount = 3; // uncountable or user defined value 
-            }
-          }
-
           return item;
         }).toList();
 
